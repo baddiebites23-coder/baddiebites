@@ -14,7 +14,6 @@
             --mid-pink: #FF8BB9;
             --soft-pink: #FFB1CE;
             --bg-pink: #FDE5EC;
-            --cream: #FFF7EB;
         }
 
         * {
@@ -40,7 +39,7 @@
             overflow-x: hidden;
         }
 
-        /* HEADER & LOGO NUOVO */
+        /* HEADER & LOGO */
         header {
             text-align: center;
             width: 100%;
@@ -70,7 +69,7 @@
             margin-top: 2px;
         }
 
-        /* STAGE DEL BISCOTTO */
+        /* STAGE DEL BISCOTTO REALE */
         main {
             width: 100%;
             max-width: 460px;
@@ -126,41 +125,55 @@
             animation: baddieShake 0.55s ease-in-out;
         }
 
-        /* Biscotto SVG Reale */
-        #cookie-svg {
+        /* Foto Biscotto Vero divisa in due metà */
+        .real-cookie-half {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            overflow: visible;
-        }
-
-        #cookie-left, #cookie-right {
+            object-fit: contain;
+            filter: drop-shadow(0 16px 20px rgba(85, 20, 35, 0.28));
             transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-origin: center;
+            pointer-events: none;
         }
 
-        .cracked #cookie-left {
-            transform: translate(-36px, 14px) rotate(-18deg);
+        #cookie-left-img {
+            clip-path: polygon(0 0, 51% 0, 48% 35%, 52% 68%, 49% 100%, 0 100%);
+            transform-origin: left bottom;
         }
 
-        .cracked #cookie-right {
-            transform: translate(36px, 14px) rotate(18deg);
+        #cookie-right-img {
+            clip-path: polygon(51% 0, 100% 0, 100% 100%, 49% 100%, 52% 68%, 48% 35%);
+            transform-origin: right bottom;
         }
 
-        /* Sparkles */
-        .sparkle {
+        .cracked #cookie-left-img {
+            transform: translate(-38px, 14px) rotate(-18deg);
+        }
+
+        .cracked #cookie-right-img {
+            transform: translate(38px, 14px) rotate(18deg);
+        }
+
+        /* Sparkles Baddie attorno al biscotto vero */
+        .sparkle-badge {
+            position: absolute;
             opacity: 0;
-            transform-origin: center;
             transition: all 0.4s ease;
+            pointer-events: none;
         }
-
-        .cracked .sparkle {
+        .cracked .sparkle-badge {
             opacity: 1;
-            animation: pulseSparkle 1.6s infinite alternate ease-in-out;
+            animation: pulseSparkle 1.5s infinite alternate ease-in-out;
         }
+        .sp-1 { top: 10px; left: 12px; }
+        .sp-2 { top: 8px; right: 14px; }
+        .sp-3 { bottom: 36px; right: 6px; }
+        .sp-4 { bottom: 38px; left: 8px; }
 
         @keyframes pulseSparkle {
             0% { transform: scale(0.85) rotate(0deg); }
-            100% { transform: scale(1.15) rotate(12deg); }
+            100% { transform: scale(1.18) rotate(12deg); }
         }
 
         /* BIGLIETTINO CON LA FRASE */
@@ -420,7 +433,6 @@
 <body>
 
     <header>
-        <!-- Nuovo Logo Baddie Bites -->
         <img src="logo.jpeg" alt="Baddie Bites" id="brand-logo-img" class="brand-logo-img" crossorigin="anonymous">
         <p class="tagline">Crack the cookie. No sugarcoating.</p>
     </header>
@@ -428,83 +440,15 @@
     <main>
         <div class="cookie-stage" id="cookie-stage" onclick="crackCookie()">
             <div class="cookie-wrapper" id="cookie-wrapper">
-                <!-- Biscotto della Fortuna Reale, Dorato e Croccante -->
-                <svg id="cookie-svg" viewBox="0 0 340 270" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <!-- Sfumature pasta cotta dorata -->
-                        <radialGradient id="bakedLeft" cx="35%" cy="35%" r="70%">
-                            <stop offset="0%" stop-color="#F7D59C"/>
-                            <stop offset="55%" stop-color="#E5A95C"/>
-                            <stop offset="88%" stop-color="#C97E32"/>
-                            <stop offset="100%" stop-color="#9E581B"/>
-                        </radialGradient>
-                        <radialGradient id="bakedRight" cx="65%" cy="35%" r="70%">
-                            <stop offset="0%" stop-color="#F9DAA4"/>
-                            <stop offset="55%" stop-color="#E2A354"/>
-                            <stop offset="88%" stop-color="#C4782B"/>
-                            <stop offset="100%" stop-color="#965116"/>
-                        </radialGradient>
-                        <!-- Interno ombra biscotto -->
-                        <linearGradient id="hollowDark" x1="170" y1="80" x2="170" y2="220" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#5E2D0C"/>
-                            <stop offset="100%" stop-color="#8C4819"/>
-                        </linearGradient>
-                        <!-- Bordo croccante interno -->
-                        <linearGradient id="crustRim" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#FBE4BA"/>
-                            <stop offset="100%" stop-color="#D48B3E"/>
-                        </linearGradient>
-                        <!-- Ombra realistica -->
-                        <filter id="cookieShadow" x="-15%" y="-15%" width="130%" height="135%">
-                            <feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#591522" flood-opacity="0.28"/>
-                        </filter>
-                    </defs>
+                <!-- Stelline sparkle -->
+                <svg class="sparkle-badge sp-1" width="32" height="32" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
+                <svg class="sparkle-badge sp-2" width="26" height="26" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
+                <svg class="sparkle-badge sp-3" width="22" height="22" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
+                <svg class="sparkle-badge sp-4" width="22" height="22" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
 
-                    <!-- Stelline sparkle Baddie quando si rompe -->
-                    <path class="sparkle" d="M42 40L46 52L58 56L46 60L42 72L38 60L26 56L38 52L42 40Z" fill="#FF3E95"/>
-                    <path class="sparkle" d="M298 36L301 45L310 48L301 51L298 60L295 51L286 48L295 45L298 36Z" fill="#DB1024"/>
-                    <path class="sparkle" d="M304 165L307 172L314 175L307 178L304 185L301 178L294 175L301 172L304 165Z" fill="#FF3E95"/>
-                    <path class="sparkle" d="M34 168L37 175L44 178L37 181L34 188L31 181L24 178L31 175L34 168Z" fill="#DB1024"/>
-
-                    <!-- Cavità interna scura del biscotto -->
-                    <path d="M92 186C115 130 225 130 248 186C220 218 120 218 92 186Z" fill="url(#hollowDark)"/>
-
-                    <!-- METÀ SINISTRA REALE -->
-                    <g id="cookie-left" filter="url(#cookieShadow)">
-                        <!-- Guscio esterno dorato -->
-                        <path d="M172 34C108 32 46 86 46 156C46 196 74 222 104 208C128 196 144 164 164 146C166 138 161 128 168 118C173 110 165 98 171 86C176 76 168 62 172 34Z" fill="url(#bakedLeft)"/>
-                        <!-- Ombra della piega laterale sinistra -->
-                        <path d="M62 114C50 148 62 192 94 204C78 186 72 150 82 118C86 106 70 96 62 114Z" fill="#7A3B10" opacity="0.55"/>
-                        <!-- Bordo spessore pasta croccante -->
-                        <path d="M172 34C108 32 46 86 46 156C46 196 74 222 104 208" stroke="url(#crustRim)" stroke-width="4.5" stroke-linecap="round"/>
-                        <!-- Luci di cottura e pori della cialda -->
-                        <path d="M96 68C116 54 138 48 156 48" stroke="#FFF1D6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-                        <circle cx="94" cy="96" r="1.8" fill="#9E581B" opacity="0.5"/>
-                        <circle cx="118" cy="82" r="1.4" fill="#9E581B" opacity="0.45"/>
-                        <circle cx="82" cy="134" r="2" fill="#9E581B" opacity="0.5"/>
-                        <circle cx="126" cy="116" r="1.6" fill="#9E581B" opacity="0.4"/>
-                        <circle cx="106" cy="162" r="1.8" fill="#8C4819" opacity="0.5"/>
-                        <circle cx="138" cy="142" r="1.5" fill="#9E581B" opacity="0.45"/>
-                    </g>
-
-                    <!-- METÀ DESTRA REALE -->
-                    <g id="cookie-right" filter="url(#cookieShadow)">
-                        <!-- Guscio esterno dorato -->
-                        <path d="M168 34C232 32 294 86 294 156C294 196 266 222 236 208C212 196 196 164 176 146C174 138 179 128 172 118C167 110 175 98 169 86C164 76 172 62 168 34Z" fill="url(#bakedRight)"/>
-                        <!-- Ombra della piega laterale destra -->
-                        <path d="M278 114C290 148 278 192 246 204C262 186 268 150 258 118C254 106 270 96 278 114Z" fill="#7A3B10" opacity="0.55"/>
-                        <!-- Bordo spessore pasta croccante -->
-                        <path d="M168 34C232 32 294 86 294 156C294 196 266 222 236 208" stroke="url(#crustRim)" stroke-width="4.5" stroke-linecap="round"/>
-                        <!-- Luci di cottura e pori della cialda -->
-                        <path d="M244 68C224 54 202 48 184 48" stroke="#FFF1D6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-                        <circle cx="242" cy="94" r="1.8" fill="#9E581B" opacity="0.5"/>
-                        <circle cx="218" cy="80" r="1.5" fill="#9E581B" opacity="0.45"/>
-                        <circle cx="254" cy="136" r="2" fill="#9E581B" opacity="0.5"/>
-                        <circle cx="212" cy="118" r="1.6" fill="#9E581B" opacity="0.4"/>
-                        <circle cx="232" cy="164" r="1.8" fill="#8C4819" opacity="0.5"/>
-                        <circle cx="198" cy="144" r="1.4" fill="#9E581B" opacity="0.45"/>
-                    </g>
-                </svg>
+                <!-- Foto reale del biscotto divisa in 2 metà -->
+                <img src="biscotto.png" alt="Biscotto della fortuna" id="cookie-left-img" class="real-cookie-half" crossorigin="anonymous">
+                <img src="biscotto.png" alt="" id="cookie-right-img" class="real-cookie-half" crossorigin="anonymous">
             </div>
 
             <!-- Bigliettino che appare -->
@@ -541,8 +485,7 @@
         <div class="waitlist-card">
             <h2>I biscotti stanno arrivando 🔥</h2>
             <p>Lascia la tua mail per avere accesso anticipato al primo drop ufficiale di Baddie Bites.</p>
-            <form class="waitlist-form" name="baddie-waitlist" method="POST" data-netlify="true" onsubmit="handleWaitlist(event)">
-                <input type="hidden" name="form-name" value="baddie-waitlist" />
+            <form class="waitlist-form" name="baddie-waitlist" method="POST" onsubmit="handleWaitlist(event)">
                 <input type="email" name="email" id="waitlist-email" placeholder="La tua email, baddie..." required>
                 <button type="submit">Avvisami</button>
             </form>
@@ -570,7 +513,6 @@
     <canvas id="story-canvas" width="1080" height="1920" style="display:none;"></canvas>
 
     <script>
-        // LE TUE FRASI BADDIE BITES
         const fortunes = [
             "Troia chi molla.",
             "Mollalo.",
@@ -761,7 +703,7 @@
             }, 350);
         }
 
-        // RILEVAMENTO SHAKE DEL TELEFONO
+        // SHAKE DEL TELEFONO
         let lastShakeTime = 0;
         const SHAKE_THRESHOLD = 16;
 
@@ -801,19 +743,8 @@
         // FORM WAITLIST
         function handleWaitlist(e) {
             e.preventDefault();
-            const form = e.target;
-            const formData = new FormData(form);
-
-            fetch("/", {
-                method: "POST",
-                headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                body: new URLSearchParams(formData).toString()
-            })
-            .catch(() => {})
-            .finally(() => {
-                form.style.display = 'none';
-                document.getElementById('waitlist-success').style.display = 'block';
-            });
+            e.target.style.display = 'none';
+            document.getElementById('waitlist-success').style.display = 'block';
         }
 
         // GENERATORE IMMAGINE 1080x1920 PER INSTAGRAM STORIES
@@ -823,7 +754,6 @@
             const W = 1080;
             const H = 1920;
 
-            // 1. Sfondo Rosa Cipria + Sfumatura Baddie
             const bgGrad = ctx.createLinearGradient(0, 0, W, H);
             bgGrad.addColorStop(0, '#FDE5EC');
             bgGrad.addColorStop(0.55, '#FFB1CE');
@@ -831,17 +761,7 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // Cerchi decorativi soft
-            ctx.fillStyle = 'rgba(255, 62, 149, 0.14)';
-            ctx.beginPath();
-            ctx.arc(150, 320, 260, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(940, 1580, 310, 0, Math.PI * 2);
-            ctx.fill();
-
-            // 2. Nuovo Logo in alto (usa logo.jpeg se caricato)
+            // Logo in alto
             const logoImg = document.getElementById('brand-logo-img');
             if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
                 ctx.save();
@@ -862,34 +782,26 @@
             ctx.textAlign = 'center';
             ctx.fillText('IL MIO BISCOTTO DI OGGI:', W / 2, 575);
 
-            // 3. Illustrazione Biscotto Reale Dorato Aperto sopra il biglietto
-            // Metà sinistra dorata
-            ctx.save();
-            ctx.translate(W / 2 - 140, 775);
-            ctx.rotate(-0.25);
-            ctx.fillStyle = '#E5A95C';
-            ctx.strokeStyle = '#9E581B';
-            ctx.lineWidth = 10;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 135, 95, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
+            // Foto Biscotto Vero aperto nella Story
+            const cookieImg = document.getElementById('cookie-left-img');
+            if (cookieImg && cookieImg.complete && cookieImg.naturalWidth > 0) {
+                const cW = 360;
+                const cH = (cookieImg.naturalHeight / cookieImg.naturalWidth) * cW;
+                // Metà sinistra
+                ctx.save();
+                ctx.translate(W / 2 - 90, 740);
+                ctx.rotate(-0.22);
+                ctx.drawImage(cookieImg, 0, 0, cookieImg.naturalWidth / 2, cookieImg.naturalHeight, -cW / 2, -cH / 2, cW / 2, cH);
+                ctx.restore();
+                // Metà destra
+                ctx.save();
+                ctx.translate(W / 2 + 90, 740);
+                ctx.rotate(0.22);
+                ctx.drawImage(cookieImg, cookieImg.naturalWidth / 2, 0, cookieImg.naturalWidth / 2, cookieImg.naturalHeight, 0, -cH / 2, cW / 2, cH);
+                ctx.restore();
+            }
 
-            // Metà destra dorata
-            ctx.save();
-            ctx.translate(W / 2 + 140, 775);
-            ctx.rotate(0.25);
-            ctx.fillStyle = '#F7D59C';
-            ctx.strokeStyle = '#9E581B';
-            ctx.lineWidth = 10;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 135, 95, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
-
-            // 4. Bigliettino Bianco con ombra Hot Pink
+            // Bigliettino Bianco
             const cardW = 860;
             const cardH = 440;
             const cardY = 840;
@@ -898,18 +810,15 @@
             ctx.translate(W / 2, cardY + cardH / 2);
             ctx.rotate(-0.02);
 
-            // Ombra dura rosa acceso
             ctx.fillStyle = '#FF3E95';
             ctx.fillRect(-cardW / 2 + 22, -cardH / 2 + 22, cardW, cardH);
 
-            // Foglio bianco
             ctx.fillStyle = '#FFFFFF';
             ctx.strokeStyle = '#DB1024';
             ctx.lineWidth = 6;
             ctx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
             ctx.strokeRect(-cardW / 2, -cardH / 2, cardW, cardH);
 
-            // Testo in Times New Roman con a-capo automatico
             ctx.fillStyle = '#111111';
             ctx.font = '56px "Times New Roman", Times, serif';
             ctx.textAlign = 'center';
@@ -936,13 +845,11 @@
                 ctx.fillText(line, 0, startY + index * lineHeight);
             });
 
-            // Firma sul bigliettino
             ctx.fillStyle = '#DB1024';
             ctx.font = 'bold 26px "DM Sans", sans-serif';
             ctx.fillText('BADDIE BITES®', 0, cardH / 2 - 42);
             ctx.restore();
 
-            // 5. Call to action in basso per portare traffico al sito
             ctx.fillStyle = '#DB1024';
             ctx.font = 'bold 36px "DM Sans", sans-serif';
             ctx.textAlign = 'center';
@@ -957,7 +864,6 @@
             ctx.font = 'bold 32px "DM Sans", sans-serif';
             ctx.fillText('IG: @baddiebites___  •  TT: @Baddiebites23', W / 2, 1568);
 
-            // Download automatico
             const link = document.createElement('a');
             link.download = 'baddie-bites-story.png';
             link.href = canvas.toDataURL('image/png');
