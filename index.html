@@ -35,11 +35,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 18px 18px 36px;
+            padding: 16px 18px 36px;
             overflow-x: hidden;
         }
 
-        /* HEADER & LOGO */
+        /* HEADER & LOGO TRASPARENTE */
         header {
             text-align: center;
             width: 100%;
@@ -52,10 +52,9 @@
 
         .brand-logo-img {
             width: 100%;
-            max-width: 270px;
+            max-width: 280px;
             height: auto;
             display: block;
-            mix-blend-mode: multiply;
             user-select: none;
             -webkit-user-drag: none;
         }
@@ -66,10 +65,10 @@
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: var(--hot-pink);
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
-        /* STAGE DEL BISCOTTO REALE */
+        /* STAGE DEL BISCOTTO REALE INGRANDITO */
         main {
             width: 100%;
             max-width: 460px;
@@ -78,13 +77,13 @@
             align-items: center;
             justify-content: center;
             flex: 1;
-            margin: 8px 0;
+            margin: 10px 0;
         }
 
         .cookie-stage {
             position: relative;
             width: 100%;
-            min-height: 300px;
+            min-height: 340px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -95,8 +94,8 @@
 
         .cookie-wrapper {
             position: relative;
-            width: 290px;
-            height: 240px;
+            width: 340px;
+            height: 290px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -125,34 +124,35 @@
             animation: baddieShake 0.55s ease-in-out;
         }
 
-        /* Foto Biscotto Vero divisa in due metà */
+        /* Foto Biscotto Vero ingrandita e divisa in due metà */
         .real-cookie-half {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: contain;
-            filter: drop-shadow(0 16px 20px rgba(85, 20, 35, 0.28));
+            transform: scale(1.42);
+            filter: drop-shadow(0 18px 22px rgba(85, 20, 35, 0.28));
             transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
         }
 
         #cookie-left-img {
-            clip-path: polygon(0 0, 51% 0, 48% 35%, 52% 68%, 49% 100%, 0 100%);
+            clip-path: polygon(0 0, 50.5% 0, 48.5% 35%, 51.5% 68%, 49.5% 100%, 0 100%);
             transform-origin: left bottom;
         }
 
         #cookie-right-img {
-            clip-path: polygon(51% 0, 100% 0, 100% 100%, 49% 100%, 52% 68%, 48% 35%);
+            clip-path: polygon(50.5% 0, 100% 0, 100% 100%, 49.5% 100%, 51.5% 68%, 48.5% 35%);
             transform-origin: right bottom;
         }
 
         .cracked #cookie-left-img {
-            transform: translate(-38px, 14px) rotate(-18deg);
+            transform: scale(1.42) translate(-34px, 12px) rotate(-18deg);
         }
 
         .cracked #cookie-right-img {
-            transform: translate(38px, 14px) rotate(18deg);
+            transform: scale(1.42) translate(34px, 12px) rotate(18deg);
         }
 
         /* Sparkles Baddie attorno al biscotto vero */
@@ -161,15 +161,16 @@
             opacity: 0;
             transition: all 0.4s ease;
             pointer-events: none;
+            z-index: 5;
         }
         .cracked .sparkle-badge {
             opacity: 1;
             animation: pulseSparkle 1.5s infinite alternate ease-in-out;
         }
-        .sp-1 { top: 10px; left: 12px; }
-        .sp-2 { top: 8px; right: 14px; }
-        .sp-3 { bottom: 36px; right: 6px; }
-        .sp-4 { bottom: 38px; left: 8px; }
+        .sp-1 { top: 6px; left: 8px; }
+        .sp-2 { top: 4px; right: 10px; }
+        .sp-3 { bottom: 32px; right: 4px; }
+        .sp-4 { bottom: 34px; left: 6px; }
 
         @keyframes pulseSparkle {
             0% { transform: scale(0.85) rotate(0deg); }
@@ -181,7 +182,7 @@
             position: relative;
             width: 94%;
             max-width: 390px;
-            margin-top: -36px;
+            margin-top: -32px;
             z-index: 10;
             opacity: 0;
             transform: translateY(20px) scale(0.85) rotate(-1.5deg);
@@ -240,13 +241,13 @@
 
         /* PROMPT & AZIONI */
         .hint-pill {
-            margin-top: 14px;
-            background: rgba(255, 255, 255, 0.85);
+            margin-top: 16px;
+            background: rgba(255, 255, 255, 0.88);
             border: 1.5px solid var(--mid-pink);
             color: var(--red);
-            padding: 8px 18px;
+            padding: 9px 20px;
             border-radius: 999px;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -433,7 +434,8 @@
 <body>
 
     <header>
-        <img src="logo.jpeg" alt="Baddie Bites" id="brand-logo-img" class="brand-logo-img" crossorigin="anonymous">
+        <!-- Logo PNG senza sfondo -->
+        <img src="logo.png" alt="Baddie Bites" id="brand-logo-img" class="brand-logo-img" crossorigin="anonymous">
         <p class="tagline">Crack the cookie. No sugarcoating.</p>
     </header>
 
@@ -441,12 +443,12 @@
         <div class="cookie-stage" id="cookie-stage" onclick="crackCookie()">
             <div class="cookie-wrapper" id="cookie-wrapper">
                 <!-- Stelline sparkle -->
-                <svg class="sparkle-badge sp-1" width="32" height="32" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
-                <svg class="sparkle-badge sp-2" width="26" height="26" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
-                <svg class="sparkle-badge sp-3" width="22" height="22" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
-                <svg class="sparkle-badge sp-4" width="22" height="22" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
+                <svg class="sparkle-badge sp-1" width="34" height="34" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
+                <svg class="sparkle-badge sp-2" width="28" height="28" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
+                <svg class="sparkle-badge sp-3" width="24" height="24" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
+                <svg class="sparkle-badge sp-4" width="24" height="24" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
 
-                <!-- Foto reale del biscotto divisa in 2 metà -->
+                <!-- Foto reale del biscotto ingrandita e divisa in 2 metà -->
                 <img src="biscotto.png" alt="Biscotto della fortuna" id="cookie-left-img" class="real-cookie-half" crossorigin="anonymous">
                 <img src="biscotto.png" alt="" id="cookie-right-img" class="real-cookie-half" crossorigin="anonymous">
             </div>
@@ -761,15 +763,12 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // Logo in alto
+            // Logo PNG trasparente in alto
             const logoImg = document.getElementById('brand-logo-img');
             if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
-                ctx.save();
-                ctx.globalCompositeOperation = 'multiply';
                 const targetW = 620;
                 const targetH = (logoImg.naturalHeight / logoImg.naturalWidth) * targetW;
                 ctx.drawImage(logoImg, (W - targetW) / 2, 110, targetW, targetH);
-                ctx.restore();
             } else {
                 ctx.fillStyle = '#DB1024';
                 ctx.font = 'bold 110px Georgia, serif';
@@ -785,17 +784,16 @@
             // Foto Biscotto Vero aperto nella Story
             const cookieImg = document.getElementById('cookie-left-img');
             if (cookieImg && cookieImg.complete && cookieImg.naturalWidth > 0) {
-                const cW = 360;
+                const cW = 460;
                 const cH = (cookieImg.naturalHeight / cookieImg.naturalWidth) * cW;
-                // Metà sinistra
                 ctx.save();
-                ctx.translate(W / 2 - 90, 740);
+                ctx.translate(W / 2 - 95, 740);
                 ctx.rotate(-0.22);
                 ctx.drawImage(cookieImg, 0, 0, cookieImg.naturalWidth / 2, cookieImg.naturalHeight, -cW / 2, -cH / 2, cW / 2, cH);
                 ctx.restore();
-                // Metà destra
+
                 ctx.save();
-                ctx.translate(W / 2 + 90, 740);
+                ctx.translate(W / 2 + 95, 740);
                 ctx.rotate(0.22);
                 ctx.drawImage(cookieImg, cookieImg.naturalWidth / 2, 0, cookieImg.naturalWidth / 2, cookieImg.naturalHeight, 0, -cH / 2, cW / 2, cH);
                 ctx.restore();
