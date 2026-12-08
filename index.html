@@ -23,6 +23,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             background-color: var(--bg-pink);
             background-image: 
@@ -36,7 +42,6 @@
             align-items: center;
             justify-content: space-between;
             padding: 16px 18px 36px;
-            overflow-x: hidden;
         }
 
         /* HEADER & LOGO TRASPARENTE */
@@ -94,8 +99,9 @@
 
         .cookie-wrapper {
             position: relative;
-            width: 340px;
-            height: 290px;
+            width: 310px;
+            height: 270px;
+            max-width: 86vw;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -103,7 +109,7 @@
         }
 
         .cookie-wrapper:hover {
-            transform: scale(1.04);
+            transform: scale(1.03);
         }
 
         .cookie-wrapper:active {
@@ -113,11 +119,11 @@
         /* Animazione Shake */
         @keyframes baddieShake {
             0%, 100% { transform: rotate(0deg) scale(1); }
-            15% { transform: rotate(-10deg) scale(1.06); }
-            30% { transform: rotate(10deg) scale(1.08); }
-            45% { transform: rotate(-12deg) scale(1.08); }
-            60% { transform: rotate(12deg) scale(1.06); }
-            75% { transform: rotate(-6deg) scale(1.04); }
+            15% { transform: rotate(-10deg) scale(1.05); }
+            30% { transform: rotate(10deg) scale(1.06); }
+            45% { transform: rotate(-12deg) scale(1.06); }
+            60% { transform: rotate(12deg) scale(1.05); }
+            75% { transform: rotate(-6deg) scale(1.03); }
         }
 
         .shaking {
@@ -147,11 +153,11 @@
         }
 
         .cracked #cookie-left-img {
-            transform: translate(-34px, 12px) rotate(-18deg);
+            transform: translate(-24px, 10px) rotate(-15deg);
         }
 
         .cracked #cookie-right-img {
-            transform: translate(34px, 12px) rotate(18deg);
+            transform: translate(24px, 10px) rotate(15deg);
         }
 
         /* Sparkles Baddie attorno al biscotto vero */
@@ -173,15 +179,15 @@
 
         @keyframes pulseSparkle {
             0% { transform: scale(0.85) rotate(0deg); }
-            100% { transform: scale(1.18) rotate(12deg); }
+            100% { transform: scale(1.15) rotate(12deg); }
         }
 
         /* BIGLIETTINO CON LA FRASE */
         .fortune-slip-container {
             position: relative;
-            width: 94%;
-            max-width: 390px;
-            margin-top: -32px;
+            width: 92%;
+            max-width: 380px;
+            margin-top: -28px;
             z-index: 10;
             opacity: 0;
             transform: translateY(20px) scale(0.85) rotate(-1.5deg);
@@ -354,14 +360,14 @@
             margin-bottom: 10px;
         }
 
-        /* Stato evidenziato quando l'utente apre il biscotto */
+        /* Stato evidenziato senza sbordare dal viewport */
         body.cookie-opened .waitlist-card {
             background: #FFFFFF;
             border: 2.5px solid var(--red);
-            transform: scale(1.03);
+            transform: translateY(-2px);
             box-shadow: 
-                0 16px 36px rgba(219, 16, 36, 0.24),
-                0 0 0 6px rgba(255, 62, 149, 0.16);
+                0 14px 32px rgba(219, 16, 36, 0.22),
+                0 0 0 4px rgba(255, 62, 149, 0.16);
         }
 
         body.cookie-opened .waitlist-badge {
@@ -463,18 +469,11 @@
             background: var(--red);
             color: #FFFFFF;
         }
-
-        .copyright {
-            font-size: 0.75rem;
-            color: rgba(219, 16, 36, 0.65);
-            text-align: center;
-        }
     </style>
 </head>
 <body>
 
     <header>
-        <!-- Logo PNG senza sfondo -->
         <img src="logo.png" alt="Baddie Bites" id="brand-logo-img" class="brand-logo-img" crossorigin="anonymous">
         <p class="tagline">Crack the cookie. No sugarcoating.</p>
     </header>
@@ -482,18 +481,15 @@
     <main>
         <div class="cookie-stage" id="cookie-stage" onclick="crackCookie()">
             <div class="cookie-wrapper" id="cookie-wrapper">
-                <!-- Stelline sparkle -->
                 <svg class="sparkle-badge sp-1" width="34" height="34" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
                 <svg class="sparkle-badge sp-2" width="28" height="28" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
                 <svg class="sparkle-badge sp-3" width="24" height="24" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#FF3E95"/></svg>
                 <svg class="sparkle-badge sp-4" width="24" height="24" viewBox="0 0 32 32"><path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12L16 0Z" fill="#DB1024"/></svg>
 
-                <!-- Foto reale del biscotto ingrandita e divisa in 2 metà -->
                 <img src="biscotto.png" alt="Biscotto della fortuna" id="cookie-left-img" class="real-cookie-half" crossorigin="anonymous">
                 <img src="biscotto.png" alt="" id="cookie-right-img" class="real-cookie-half" crossorigin="anonymous">
             </div>
 
-            <!-- Bigliettino che appare -->
             <div class="fortune-slip-container" id="fortune-slip-container" onclick="event.stopPropagation()">
                 <div class="fortune-slip">
                     <p class="fortune-text" id="fortune-text">Caricamento verità...</p>
@@ -506,12 +502,10 @@
             ✨ Tocca o shakera il telefono per aprire
         </div>
 
-        <!-- Bottone permessi iOS per lo shake -->
         <button class="btn-shake-perm" id="ios-shake-btn" style="display:none;" onclick="requestMotionPermission()">
             📲 Attiva modalità "Shakera il telefono"
         </button>
 
-        <!-- Bottoni post-apertura -->
         <div class="action-buttons" id="action-buttons">
             <button class="btn btn-story" onclick="downloadStoryImage()">
                 📸 Salva per IG Story
@@ -523,7 +517,6 @@
     </main>
 
     <footer>
-        <!-- Raccolta Email Pre-Lancio -->
         <div class="waitlist-card" id="waitlist-card">
             <span class="waitlist-badge">✨ Ricevi la tua Story via mail</span>
             <h2 id="waitlist-title">I biscotti stanno arrivando 🔥</h2>
@@ -533,11 +526,10 @@
                 <button type="submit" id="waitlist-submit">Avvisami</button>
             </form>
             <div class="waitlist-success" id="waitlist-success">
-                Sei dentro, ama! Controlla la mail: ti abbiamo mandato il Coming Soon con il link per scaricare la tua Story 💅✨
+                Sei dentro, ama! Controlla la mail per la conferma di Baddie Bites 💅✨
             </div>
         </div>
 
-        <!-- Link Social ottimizzati per mobile e browser in-app -->
         <div class="social-links">
             <a href="https://www.instagram.com/baddiebites___/" class="social-btn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -550,10 +542,8 @@
         </div>
     </footer>
 
-    <!-- Canvas nascosto per generare l'immagine IG Story -->
     <canvas id="story-canvas" width="1080" height="1920" style="display:none;"></canvas>
 
-    <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
@@ -799,7 +789,7 @@
                 .catch(console.error);
         }
 
-        // GENERATORE IMMAGINE 1080x1920 PER INSTAGRAM STORIES (Blob PNG)
+        // GENERATORE IMMAGINE 1080x1920 PER INSTAGRAM STORIES (LAYOUT BILANCIATO SENZA SOVRAPPOSIZIONI)
         function renderStoryCanvasBlob() {
             const canvas = document.getElementById('story-canvas');
             const ctx = canvas.getContext('2d');
@@ -807,6 +797,7 @@
             const H = 1920;
             const textToDraw = currentFortune || fortunes[0];
 
+            // Sfondo sfumato
             const bgGrad = ctx.createLinearGradient(0, 0, W, H);
             bgGrad.addColorStop(0, '#FDE5EC');
             bgGrad.addColorStop(0.55, '#FFB1CE');
@@ -814,82 +805,105 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // Logo PNG trasparente in alto
+            // 1. Logo in alto (max altezza controllata per non toccare il titolo)
             const logoImg = document.getElementById('brand-logo-img');
+            let logoBottomY = 390;
             if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
-                const targetW = 620;
-                const targetH = (logoImg.naturalHeight / logoImg.naturalWidth) * targetW;
-                ctx.drawImage(logoImg, (W - targetW) / 2, 110, targetW, targetH);
+                const maxW = 520;
+                const maxH = 290;
+                const scale = Math.min(maxW / logoImg.naturalWidth, maxH / logoImg.naturalHeight);
+                const targetW = logoImg.naturalWidth * scale;
+                const targetH = logoImg.naturalHeight * scale;
+                const logoY = 110;
+                ctx.drawImage(logoImg, (W - targetW) / 2, logoY, targetW, targetH);
+                logoBottomY = logoY + targetH;
             } else {
                 ctx.fillStyle = '#DB1024';
-                ctx.font = 'bold 110px Georgia, serif';
+                ctx.font = 'bold 96px Georgia, serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('Baddie Bites', W / 2, 340);
+                ctx.fillText('Baddie Bites', W / 2, 290);
+                logoBottomY = 320;
             }
 
+            // 2. Titolo sezione ben distanziato dal logo
+            const subtitleY = Math.max(logoBottomY + 75, 490);
             ctx.fillStyle = '#DB1024';
             ctx.font = 'bold 34px "DM Sans", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('IL MIO BISCOTTO DI OGGI:', W / 2, 575);
+            ctx.fillText('IL MIO BISCOTTO DI OGGI:', W / 2, subtitleY);
 
-            // Foto Biscotto Vero aperto nella Story
+            // 3. Biscotto aperto posizionato sopra la card (senza sovrapporsi)
+            const cookieCenterY = subtitleY + 175;
             const cookieImg = document.getElementById('cookie-left-img');
             if (cookieImg && cookieImg.complete && cookieImg.naturalWidth > 0) {
-                const cW = 460;
+                const cW = 420;
                 const cH = (cookieImg.naturalHeight / cookieImg.naturalWidth) * cW;
+
                 ctx.save();
-                ctx.translate(W / 2 - 95, 740);
+                ctx.translate(W / 2 - 105, cookieCenterY);
                 ctx.rotate(-0.22);
                 ctx.drawImage(cookieImg, 0, 0, cookieImg.naturalWidth / 2, cookieImg.naturalHeight, -cW / 2, -cH / 2, cW / 2, cH);
                 ctx.restore();
 
                 ctx.save();
-                ctx.translate(W / 2 + 95, 740);
+                ctx.translate(W / 2 + 105, cookieCenterY);
                 ctx.rotate(0.22);
                 ctx.drawImage(cookieImg, cookieImg.naturalWidth / 2, 0, cookieImg.naturalWidth / 2, cookieImg.naturalHeight, 0, -cH / 2, cW / 2, cH);
                 ctx.restore();
             }
 
-            // Bigliettino Bianco
+            // 4. Bigliettino Bianco ben staccato sotto il biscotto
             const cardW = 860;
             const cardH = 440;
-            const cardY = 840;
+            const cardY = cookieCenterY + 145;
 
             ctx.save();
             ctx.translate(W / 2, cardY + cardH / 2);
-            ctx.rotate(-0.02);
+            ctx.rotate(-0.015);
 
+            // Ombra rosa
             ctx.fillStyle = '#FF3E95';
-            ctx.fillRect(-cardW / 2 + 22, -cardH / 2 + 22, cardW, cardH);
+            ctx.fillRect(-cardW / 2 + 20, -cardH / 2 + 20, cardW, cardH);
 
+            // Card bianca
             ctx.fillStyle = '#FFFFFF';
             ctx.strokeStyle = '#DB1024';
             ctx.lineWidth = 6;
             ctx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
             ctx.strokeRect(-cardW / 2, -cardH / 2, cardW, cardH);
 
+            // Calcolo automatico dimensione font per non uscire mai dal riquadro
+            let fontSize = 54;
+            let lines = [];
+            const maxTextWidth = cardW - 120;
+
+            while (fontSize >= 34) {
+                ctx.font = `${fontSize}px "Times New Roman", Times, serif`;
+                const words = textToDraw.split(' ');
+                lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    const testLine = currentLine + ' ' + words[i];
+                    if (ctx.measureText(testLine).width < maxTextWidth) {
+                        currentLine = testLine;
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+
+                if (lines.length <= 4) break;
+                fontSize -= 4;
+            }
+
             ctx.fillStyle = '#111111';
-            ctx.font = '56px "Times New Roman", Times, serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            const words = textToDraw.split(' ');
-            let lines = [];
-            let currentLine = words[0];
-
-            for (let i = 1; i < words.length; i++) {
-                const testLine = currentLine + ' ' + words[i];
-                if (ctx.measureText(testLine).width < cardW - 110) {
-                    currentLine = testLine;
-                } else {
-                    lines.push(currentLine);
-                    currentLine = words[i];
-                }
-            }
-            lines.push(currentLine);
-
-            const lineHeight = 72;
-            const startY = -((lines.length - 1) * lineHeight) / 2 - 15;
+            const lineHeight = Math.round(fontSize * 1.28);
+            const startY = -((lines.length - 1) * lineHeight) / 2 - 22;
             lines.forEach((line, index) => {
                 ctx.fillText(line, 0, startY + index * lineHeight);
             });
@@ -899,19 +913,21 @@
             ctx.fillText('BADDIE BITES®', 0, cardH / 2 - 42);
             ctx.restore();
 
+            // 5. Footer Story in basso con ampio margine
+            const ctaY = Math.max(cardY + cardH + 125, 1480);
             ctx.fillStyle = '#DB1024';
             ctx.font = 'bold 36px "DM Sans", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('Apri il tuo biscotto su Baddie Bites', W / 2, 1480);
+            ctx.fillText('Apri il tuo biscotto su baddiebites.it', W / 2, ctaY);
 
             ctx.fillStyle = '#FFFFFF';
             ctx.beginPath();
-            ctx.roundRect(W / 2 - 270, 1520, 540, 74, 37);
+            ctx.roundRect(W / 2 - 310, ctaY + 42, 620, 76, 38);
             ctx.fill();
 
             ctx.fillStyle = '#DB1024';
-            ctx.font = 'bold 32px "DM Sans", sans-serif';
-            ctx.fillText('IG: @baddiebites___  •  TT: @Baddiebites23', W / 2, 1568);
+            ctx.font = 'bold 30px "DM Sans", sans-serif';
+            ctx.fillText('IG: @baddiebites___  •  TT: @Baddiebites23', W / 2, ctaY + 91);
 
             return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         }
@@ -942,32 +958,39 @@
             try {
                 let storyUrl = null;
 
-                // Se l'utente ha aperto almeno un biscotto, genera e carica la Story su Supabase Storage
+                // Carica la Story solo se ha aperto un biscotto (non blocca l'iscrizione se lo Storage fallisce)
                 if (currentFortune) {
-                    const blob = await renderStoryCanvasBlob();
-                    if (blob) {
-                        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
-                        const { error: uploadError } = await sbClient.storage
-                            .from('stories')
-                            .upload(fileName, blob, { contentType: 'image/png', upsert: false });
+                    try {
+                        const blob = await renderStoryCanvasBlob();
+                        if (blob) {
+                            const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
+                            const { error: uploadError } = await sbClient.storage
+                                .from('stories')
+                                .upload(fileName, blob, { contentType: 'image/png', upsert: false });
 
-                        if (!uploadError) {
-                            const { data: pubData } = sbClient.storage.from('stories').getPublicUrl(fileName);
-                            storyUrl = pubData?.publicUrl || null;
+                            if (!uploadError) {
+                                const { data: pubData } = sbClient.storage.from('stories').getPublicUrl(fileName);
+                                storyUrl = pubData?.publicUrl || null;
+                            } else {
+                                console.warn('Storage upload warning:', uploadError.message);
+                            }
                         }
+                    } catch (storageErr) {
+                        console.warn('Storage error:', storageErr);
                     }
                 }
 
-                // Salva il lead su Supabase (ignora eventuale errore di email duplicata 23505)
+                // Salva il lead nella tabella waitlist
                 const { error: dbError } = await sbClient
                     .from('waitlist')
                     .insert([{ email, fortune: currentFortune || null, story_url: storyUrl }]);
 
                 if (dbError && dbError.code !== '23505') {
-                    throw dbError;
+                    console.error('Supabase DB error:', dbError);
+                    throw new Error(dbError.message || 'Errore database');
                 }
 
-                // Chiama la Edge Function per inviare l'email Coming Soon
+                // Chiama la Edge Function per inviare la mail Coming Soon
                 const { error: fnError } = await sbClient.functions.invoke('send-waitlist-email', {
                     body: { email, fortune: currentFortune || null, storyUrl }
                 });
@@ -977,12 +1000,16 @@
                 }
 
                 form.style.display = 'none';
-                document.getElementById('waitlist-success').style.display = 'block';
+                const successBox = document.getElementById('waitlist-success');
+                successBox.textContent = currentFortune
+                    ? 'Sei dentro, ama! Controlla la mail: ti abbiamo mandato il Coming Soon con il link per scaricare la tua Story 💅✨'
+                    : 'Sei dentro, ama! Controlla la mail: ti abbiamo mandato la conferma Coming Soon di Baddie Bites 💅✨';
+                successBox.style.display = 'block';
             } catch (err) {
-                console.error(err);
+                console.error('Waitlist error:', err);
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Avvisami';
-                alert('Ops, qualcosa è andato storto. Riprova tra qualche secondo.');
+                alert('Errore salvataggio: ' + (err.message || 'riprova tra poco'));
             }
         }
     </script>
