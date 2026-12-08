@@ -124,7 +124,7 @@
             animation: baddieShake 0.55s ease-in-out;
         }
 
-       /* Foto Biscotto Vero ben proporzionata */
+        /* Foto Biscotto Vero ben proporzionata */
         .real-cookie-half {
             position: absolute;
             inset: 0;
@@ -321,7 +321,7 @@
         footer {
             width: 100%;
             max-width: 420px;
-            margin-top: 28px;
+            margin-top: 24px;
             display: flex;
             flex-direction: column;
             gap: 18px;
@@ -329,6 +329,7 @@
         }
 
         .waitlist-card {
+            position: relative;
             width: 100%;
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(8px);
@@ -337,10 +338,39 @@
             padding: 20px 18px;
             text-align: center;
             box-shadow: 0 10px 25px rgba(219, 16, 36, 0.08);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+        }
+
+        .waitlist-badge {
+            display: none;
+            background: linear-gradient(135deg, var(--hot-pink), var(--red));
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        /* Stato evidenziato quando l'utente apre il biscotto */
+        body.cookie-opened .waitlist-card {
+            background: #FFFFFF;
+            border: 2.5px solid var(--red);
+            transform: scale(1.03);
+            box-shadow: 
+                0 16px 36px rgba(219, 16, 36, 0.24),
+                0 0 0 6px rgba(255, 62, 149, 0.16);
+        }
+
+        body.cookie-opened .waitlist-badge {
+            display: inline-block;
+            animation: fadeInUp 0.35s ease forwards;
         }
 
         .waitlist-card h2 {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             color: var(--red);
             margin-bottom: 4px;
         }
@@ -383,6 +413,16 @@
             font-size: 0.9rem;
             cursor: pointer;
             white-space: nowrap;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        body.cookie-opened .waitlist-form button {
+            background: var(--red);
+        }
+
+        .waitlist-form button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
 
         .waitlist-success {
@@ -391,6 +431,7 @@
             font-weight: 700;
             font-size: 0.9rem;
             padding: 8px 0;
+            line-height: 1.4;
         }
 
         .social-links {
@@ -483,15 +524,16 @@
 
     <footer>
         <!-- Raccolta Email Pre-Lancio -->
-        <div class="waitlist-card">
-            <h2>I biscotti stanno arrivando 🔥</h2>
-            <p>Lascia la tua mail per avere accesso anticipato al primo drop ufficiale di Baddie Bites.</p>
+        <div class="waitlist-card" id="waitlist-card">
+            <span class="waitlist-badge">✨ Ricevi la tua Story via mail</span>
+            <h2 id="waitlist-title">I biscotti stanno arrivando 🔥</h2>
+            <p id="waitlist-desc">Lascia la tua mail per avere accesso anticipato al primo drop ufficiale di Baddie Bites.</p>
             <form class="waitlist-form" name="baddie-waitlist" method="POST" onsubmit="handleWaitlist(event)">
                 <input type="email" name="email" id="waitlist-email" placeholder="La tua email, baddie..." required>
-                <button type="submit">Avvisami</button>
+                <button type="submit" id="waitlist-submit">Avvisami</button>
             </form>
             <div class="waitlist-success" id="waitlist-success">
-                Sei dentro, ama! Ti avvisiamo noi appena sforniamo 💅✨
+                Sei dentro, ama! Controlla la mail: ti abbiamo mandato il Coming Soon con il link per scaricare la tua Story 💅✨
             </div>
         </div>
 
@@ -506,11 +548,19 @@
                 @Baddiebites23
             </a>
         </div>
+    </footer>
 
     <!-- Canvas nascosto per generare l'immagine IG Story -->
     <canvas id="story-canvas" width="1080" height="1920" style="display:none;"></canvas>
 
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script>
+        const SUPABASE_URL = "https://qjjehniiukloggtchcvg.supabase.co";
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_a6zQZi8KHXtbKqKhwTyXAA_TimHao_a";
+        const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
         const fortunes = [
             "Troia chi molla.",
             "Mollalo.",
@@ -656,6 +706,16 @@
             return fortunes[idx];
         }
 
+        function highlightWaitlistBox() {
+            document.body.classList.add('cookie-opened');
+            const titleEl = document.getElementById('waitlist-title');
+            const descEl = document.getElementById('waitlist-desc');
+            if (titleEl && descEl) {
+                titleEl.textContent = "Salva la tua profezia & entra nel drop 🔥";
+                descEl.textContent = "Inserisci la tua email: ti mandiamo il link per scaricare la tua Story e l'accesso anticipato a Baddie Bites.";
+            }
+        }
+
         function crackCookie() {
             if (isAnimating) return;
 
@@ -681,6 +741,7 @@
                 slipContainer.classList.add('visible');
                 hintPill.style.display = 'none';
                 actionButtons.classList.add('visible');
+                highlightWaitlistBox();
 
                 isCracked = true;
                 isAnimating = false;
@@ -738,19 +799,13 @@
                 .catch(console.error);
         }
 
-        // FORM WAITLIST
-        function handleWaitlist(e) {
-            e.preventDefault();
-            e.target.style.display = 'none';
-            document.getElementById('waitlist-success').style.display = 'block';
-        }
-
-        // GENERATORE IMMAGINE 1080x1920 PER INSTAGRAM STORIES
-        function downloadStoryImage() {
+        // GENERATORE IMMAGINE 1080x1920 PER INSTAGRAM STORIES (Blob PNG)
+        function renderStoryCanvasBlob() {
             const canvas = document.getElementById('story-canvas');
             const ctx = canvas.getContext('2d');
             const W = 1080;
             const H = 1920;
+            const textToDraw = currentFortune || fortunes[0];
 
             const bgGrad = ctx.createLinearGradient(0, 0, W, H);
             bgGrad.addColorStop(0, '#FDE5EC');
@@ -818,7 +873,7 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            const words = currentFortune.split(' ');
+            const words = textToDraw.split(' ');
             let lines = [];
             let currentLine = words[0];
 
@@ -858,10 +913,77 @@
             ctx.font = 'bold 32px "DM Sans", sans-serif';
             ctx.fillText('IG: @baddiebites___  •  TT: @Baddiebites23', W / 2, 1568);
 
+            return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        }
+
+        async function downloadStoryImage() {
+            const blob = await renderStoryCanvasBlob();
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.download = 'baddie-bites-story.png';
-            link.href = canvas.toDataURL('image/png');
+            link.href = url;
             link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // FORM WAITLIST: SALVA SU SUPABASE + CARICA STORY + INVIA EMAIL
+        async function handleWaitlist(e) {
+            e.preventDefault();
+            const form = e.target;
+            const emailInput = document.getElementById('waitlist-email');
+            const submitBtn = document.getElementById('waitlist-submit');
+            const email = emailInput.value.trim();
+            if (!email) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Invio...';
+
+            try {
+                let storyUrl = null;
+
+                // Se l'utente ha aperto almeno un biscotto, genera e carica la Story su Supabase Storage
+                if (currentFortune) {
+                    const blob = await renderStoryCanvasBlob();
+                    if (blob) {
+                        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
+                        const { error: uploadError } = await sbClient.storage
+                            .from('stories')
+                            .upload(fileName, blob, { contentType: 'image/png', upsert: false });
+
+                        if (!uploadError) {
+                            const { data: pubData } = sbClient.storage.from('stories').getPublicUrl(fileName);
+                            storyUrl = pubData?.publicUrl || null;
+                        }
+                    }
+                }
+
+                // Salva il lead su Supabase (ignora eventuale errore di email duplicata 23505)
+                const { error: dbError } = await sbClient
+                    .from('waitlist')
+                    .insert([{ email, fortune: currentFortune || null, story_url: storyUrl }]);
+
+                if (dbError && dbError.code !== '23505') {
+                    throw dbError;
+                }
+
+                // Chiama la Edge Function per inviare l'email Coming Soon
+                const { error: fnError } = await sbClient.functions.invoke('send-waitlist-email', {
+                    body: { email, fortune: currentFortune || null, storyUrl }
+                });
+
+                if (fnError) {
+                    console.warn('Email function warning:', fnError);
+                }
+
+                form.style.display = 'none';
+                document.getElementById('waitlist-success').style.display = 'block';
+            } catch (err) {
+                console.error(err);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Avvisami';
+                alert('Ops, qualcosa è andato storto. Riprova tra qualche secondo.');
+            }
         }
     </script>
 </body>
